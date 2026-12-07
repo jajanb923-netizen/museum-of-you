@@ -1,0 +1,1 @@
+{"dependencies":{"@anthropic-ai/sdk":"^1.17.0","@google/genai":"^3.7.0","openai":"^7.71.0"},"description":"The Museum of You — your 2026, curated as a one-room exhibition by Netlify AI Gateway.","engines":{"node":">=20"},"name":"museum-of-you","private":true,"scripts":{"dev":"npx --yes serve . -l 8080","test":"node tests/curate.test.mjs"},"type":"module","version":"1.0.0"}

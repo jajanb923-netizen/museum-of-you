@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Museum of You — your 2026, curated</title>
+<meta name="description" content="Your 2026, curated as a one-room museum exhibition. Pick an AI curator — Claude, GPT, or Gemini — powered by Netlify AI Gateway with zero API keys.">
+<meta property="og:title" content="The Museum of You — your 2026, curated">
+<meta property="og:description" content="Four exhibits, one admission ticket, and a sealed fortune for 2027. Curated live by Netlify AI Gateway.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#intake">Skip to the intake desk</a>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span> The Museum of You</div>
+  <div class="topbar-note">Est. December 2026 · One room · Admission free</div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Netlify Unwrapped · Year in Review</p>
+      <h1>Your 2026,<br><em>curated.</em></h1>
+      <p class="lede">Every year deserves a museum. Tell us five small truths about yours,
+        pick an AI curator, and walk into a one-room exhibition of the person you became —
+        four exhibits, an admission ticket, and a sealed fortune for 2027.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#intake">Curate my year</a>
+        <button class="btn btn-ghost" id="sampleBtn" type="button">See a sample exhibition</button>
+      </div>
+      <p class="hero-fine">No account. Nothing you type is stored.
+        Curated live through <strong>Netlify AI Gateway</strong> — three AI providers, zero API keys.</p>
+    </div>
+
+    <div class="hero-frame" aria-hidden="true">
+      <div class="frame-inner">
+        <p class="frame-room">Gallery I · The Triumph</p>
+        <p class="frame-title">“The Night the<br>Strangers Arrived”</p>
+        <p class="frame-plaque">Medium: one shipped app, 400 unexpected visitors,
+          and a builder refreshing a dashboard at 2 a.m.</p>
+        <p class="frame-rarity">★ Rare exhibit</p>
+      </div>
+      <p class="frame-caption">On loan from Maya, indie builder — sample exhibition</p>
+    </div>
+  </section>
+
+  <!-- INTAKE -->
+  <section class="intake" id="intake">
+    <div class="section-head">
+      <p class="eyebrow">The intake desk</p>
+      <h2>Five small truths</h2>
+      <p>Short answers curate best. A fragment is fine — the curator does the framing.</p>
+    </div>
+
+    <form id="intakeForm" novalidate>
+      <div class="field field-name">
+        <label for="f-name">Whose year is this? <span class="opt">(first name, optional)</span></label>
+        <input id="f-name" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="e.g. Maya">
+      </div>
+
+      <div class="field">
+        <label for="f-triumph"><span class="room-no">I</span> The Triumph — what are you proudest of this year?</label>
+        <textarea id="f-triumph" name="triumph" rows="2" maxlength="280" required
+          placeholder="e.g. Shipped my first app and 400 strangers actually used it"></textarea>
+        <div class="chips" data-for="f-triumph">
+          <button type="button">Ran my first 10k</button>
+          <button type="button">Finally paid off the card</button>
+          <button type="button">Kept the plant — and myself — alive</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-twist"><span class="room-no">II</span> The Plot Twist — what changed everything?</label>
+        <textarea id="f-twist" name="twist" rows="2" maxlength="280" required
+          placeholder="e.g. Laid off in March, freelancing by June, happier by October"></textarea>
+        <div class="chips" data-for="f-twist">
+          <button type="button">Moved to a city where I knew no one</button>
+          <button type="button">A baby arrived and rewrote the schedule</button>
+          <button type="button">The side project became the main project</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-relic"><span class="room-no">III</span> The Relic — a small thing that carried the year</label>
+        <textarea id="f-relic" name="relic" rows="2" maxlength="280" required
+          placeholder="e.g. A chipped blue mug from my first desk, still in daily service"></textarea>
+        <div class="chips" data-for="f-relic">
+          <button type="button">One song on repeat since February</button>
+          <button type="button">The notebook that survived three bags</button>
+          <button type="button">A 6 a.m. walk, same route, 200 times</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-number"><span class="room-no">IV</span> The Number — one figure that defined 2026</label>
+          <input id="f-number" name="number" type="text" maxlength="80" required
+            placeholder="e.g. 214 — sunrise runs">
+        </div>
+        <div class="field">
+          <label for="f-word">One word you are taking into 2027</label>
+          <input id="f-word" name="word" type="text" maxlength="30" required
+            placeholder="e.g. Brave">
+        </div>
+      </div>
+
+      <fieldset class="curators">
+        <legend>Choose your curator</legend>
+        <p class="curators-note">Three providers, one Netlify Function, zero API keys —
+          the AI Gateway injects the credentials at runtime. Same year, three temperaments.</p>
+        <div class="curator-grid" role="radiogroup" aria-label="Choose your curator">
+          <label class="curator">
+            <input type="radio" name="curator" value="claude" checked>
+            <span class="curator-card">
+              <span class="curator-name">Claude</span>
+              <span class="curator-role">the Poet</span>
+              <span class="curator-desc">Lyrical plaques, quiet wonder. Anthropic, via AI Gateway.</span>
+            </span>
+          </label>
+          <label class="curator">
+            <input type="radio" name="curator" value="gpt">
+            <span class="curator-card">
+              <span class="curator-name">GPT</span>
+              <span class="curator-role">the Archivist</span>
+              <span class="curator-desc">Precise, wry, catalogued to the last detail. OpenAI, via AI Gateway.</span>
+            </span>
+          </label>
+          <label class="curator">
+            <input type="radio" name="curator" value="gemini">
+            <span class="curator-card">
+              <span class="curator-name">Gemini</span>
+              <span class="curator-role">the Optimist</span>
+              <span class="curator-desc">Sunlit and forward-leaning. Google, via AI Gateway.</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="btn btn-gold btn-big" id="curateBtn" type="submit">Hang my exhibits →</button>
+      <p class="form-fine">Curating takes a few seconds. Your answers travel to the curator and back — they are never stored.</p>
+    </form>
+  </section>
+
+  <!-- CURATING -->
+  <section class="curating" id="curating" hidden aria-live="polite">
+    <div class="curating-inner">
+      <div class="spinner-frame" aria-hidden="true"><span></span></div>
+      <h2 id="curatingTitle">The curator is walking your year…</h2>
+      <p id="curatingStep">Choosing which walls get the light</p>
+    </div>
+  </section>
+
+  <!-- EXHIBITION -->
+  <section class="exhibition" id="exhibition" hidden>
+    <div class="section-head">
+      <p class="eyebrow" id="exhibitEyebrow">Now showing</p>
+      <h2 id="exhibitHeading">The Museum of You</h2>
+      <p class="source-badge" id="sourceBadge"></p>
+    </div>
+
+    <article class="ticket" id="ticket">
+      <div class="ticket-main">
+        <p class="ticket-label">Admission · One room · 2026</p>
+        <h3 class="ticket-archetype" id="ticketArchetype"></h3>
+        <p class="ticket-tagline" id="ticketTagline"></p>
+        <p class="ticket-meta" id="ticketMeta"></p>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <span class="stub-no" id="ticketNo">№ 2026</span>
+        <span class="barcode"></span>
+        <span class="stub-word" id="ticketWord"></span>
+      </div>
+    </article>
+
+    <div class="gallery" id="gallery"></div>
+
+    <section class="stats-wall" aria-label="The year in numbers">
+      <h3 class="wall-title">The year, measured</h3>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="audio-guide">
+      <div>
+        <h3 class="wall-title">Audio guide</h3>
+        <p id="audioText"></p>
+      </div>
+      <button class="btn btn-ghost" id="audioBtn" type="button">▶ Listen</button>
+    </section>
+
+    <section class="fortune">
+      <h3 class="wall-title">Sealed until 2027</h3>
+      <button class="envelope" id="envelope" type="button" aria-expanded="false">
+        <span class="envelope-seal" aria-hidden="true">2027</span>
+        <span class="envelope-hint">Break the seal</span>
+      </button>
+      <blockquote class="fortune-text" id="fortuneText" hidden></blockquote>
+    </section>
+
+    <p class="curator-note" id="curatorNote"></p>
+
+    <div class="exhibit-actions">
+      <button class="btn btn-gold" id="downloadBtn" type="button">Download my ticket</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">Copy share text</button>
+      <button class="btn btn-ghost" id="anotherCuratorBtn" type="button">Re-curate with another curator</button>
+      <button class="btn btn-ghost" id="restartBtn" type="button">Curate another year</button>
+    </div>
+    <p class="share-feedback" id="shareFeedback" role="status"></p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="section-head">
+      <p class="eyebrow">Behind the glass</p>
+      <h2>How the museum works</h2>
+    </div>
+    <div class="how-grid">
+      <article>
+        <h3>One Function, three curators</h3>
+        <p>A single Netlify Function calls Anthropic, OpenAI, or Google through
+          <strong>Netlify AI Gateway</strong>. The SDKs are instantiated with no arguments —
+          Netlify injects each provider's credentials at runtime, so this app holds
+          <strong>zero API keys</strong> and needed no provider accounts.</p>
+      </article>
+      <article>
+        <h3>The primitive is the exhibit</h3>
+        <p>Remove the gateway and there is no museum: every plaque, statistic, audio script,
+          and fortune is written live by the curator you chose. If a provider stumbles,
+          the Function quietly hands your year to the next curator in line.</p>
+      </article>
+      <article>
+        <h3>Private by design</h3>
+        <p>Your five truths are sent to the curator and returned as an exhibition.
+          Nothing is stored, no account exists, and the gateway routes only to
+          zero-data-retention providers.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>The Museum of You — built for Netlify Unwrapped, December 2026.</p>
+  <p>Powered by Netlify AI Gateway · Free to visit · Please do not touch the exhibits (they are yours).</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
